@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administração Municipal do Cuima | Governo de Angola</title>
+    <style>
+        :root {
+            --angola-red: #da291c;
+            --angola-yellow: #f7d117;
+            --gov-blue: #003366;
+            --light-gray: #f4f7f9;
+            --white: #ffffff;
+            --green: #2e7d32;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background-color: var(--light-gray); color: #333; line-height: 1.6; }
+
+        /* Barra de Governo (Padrão Oficial) */
+        .gov-bar {
+            background: #000;
+            color: white;
+            padding: 5px 10%;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        /* Cabeçalho */
+        header {
+            background: var(--white);
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--angola-red);
+            flex-wrap: wrap;
+        }
+
+        .logo-box { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+        }
+        
+        .logo-emblema {
+            width: 50px;
+            height: 50px;
+            background: var(--angola-yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gov-blue);
+            font-weight: bold;
+            font-size: 10px;
+            text-align: center;
+        }
+        
+        .logo-box h1 { 
+            font-size: 1.4rem; 
+            color: var(--gov-blue); 
+            line-height: 1.1; 
+        }
+        
+        .search-box {
+            margin-top: 10px;
+            width: 100%;
+            display: none;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+
+        nav { 
+            background: var(--gov-blue); 
+            padding: 10px 10%; 
+        }
+        
+        nav ul { 
+            display: flex; 
+            list-style: none; 
+            gap: 20px; 
+            flex-wrap: wrap;
+        }
+        
+        nav a { 
+            color: white; 
+            text-decoration: none; 
+            font-weight: 500; 
+            font-size: 14px; 
+            padding: 5px 0;
+            transition: 0.3s;
+        }
+        
+        nav a:hover { 
+            color: var(--angola-yellow); 
+            border-bottom: 2px solid var(--angola-yellow);
+        }
+
+        /* Hero - Destaque */
+        .hero {
+            background: linear-gradient(rgba(0,51,102,0.7), rgba(0,51,102,0.7)), 
+                        url('https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            color: white;
+            padding: 60px 10%;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Área de Serviços */
+        .servicos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 40px 10%;
+        }
+
+        .servico-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            border-top: 4px solid transparent;
+        }
+
+        .servico-card:hover { 
+            border-top: 4px solid var(--angola-red); 
+            transform: translateY(-5px); 
+            box-shadow: 0 8px 12px rgba(0,0,0,0.1);
+        }
+        
+        .servico-card h3 { 
+            color: var(--gov-blue); 
+            margin-bottom: 10px; 
+            font-size: 1.2rem;
+        }
+        
+        .servico-card p { 
+            font-size: 14px; 
+            color: #666; 
+            margin-bottom: 15px;
+        }
+        
+        .servico-link {
+            color: var(--angola-red);
+            font-weight: 600;
+            font-size: 13px;
+            text-decoration: none;
+        }
+        
+        .servico-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Seção de História */
+        .historia {
+            background: white;
+            margin: 20px 10%;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .historia-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .historia-badge {
+            display: inline-block;
+            background: #fff8e1;
+            color: #ff8f00;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .historia-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .historia-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .historia-texto {
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        
+        .historia-texto p {
+            margin-bottom: 15px;
+        }
+        
+        .historia-factos {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--gov-blue);
+        }
+        
+        .facto {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .facto:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .facto strong {
+            color: var(--gov-blue);
+        }
+
+        /* Mapa */
+        .mapa {
+            background: white;
+            margin: 20px 10%;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .mapa-container {
+            height: 400px;
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 15px;
+            border: 1px solid #ddd;
+        }
+        
+        .mapa-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Seção de Notícias/Transparência */
+        .transparencia {
+            background: white;
+            margin: 20px 10%;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #e1f5fe;
+            color: #01579b;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        /* Novos Serviços */
+        .novos-servicos {
+            background: var(--white);
+            margin: 20px 10%;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .novos-servicos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .novo-servico-item {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--green);
+        }
+        
+        .novo-servico-item h4 {
+            color: var(--gov-blue);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer { 
+            background-color: #1a1a1a; 
+            color: white; 
+            padding: 40px 10%; 
+            margin-top: 50px; 
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        
+        .footer-section h4 {
+            color: var(--angola-yellow);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .footer-section p {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: var(--angola-yellow);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 12px;
+            color: #aaa;
+        }
+        
+        .mobile-search-btn {
+            display: none;
+            background: var(--gov-blue);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            .gov-bar span {
+                margin-bottom: 5px;
+            }
+            
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .logo-box {
+                margin-bottom: 15px;
+            }
+            
+            .mobile-search-btn {
+                display: inline-block;
+                margin-top: 10px;
+            }
+            
+            .search-box.active {
+                display: block;
+            }
+            
+            nav ul {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="gov-bar">
+        <span>República de Angola</span>
+        <span>Portal Oficial da Administração Municipal</span>
+    </div>
+
+    <header>
+        <div class="logo-box">
+            <div class="logo-emblema">Cuima</div>
+            <h1>Administração Municipal<br>do Cuima</h1>
+        </div>
+        <div>
+            <button class="mobile-search-btn" onclick="toggleSearch()">🔍 Pesquisar</button>
+            <div class="search-box" id="searchBox">
+                <input type="text" placeholder="Pesquisar serviços, notícias ou informações...">
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#">Início</a></li>
+            <li><a href="#servicos">Serviços e Guichés</a></li>
+            <li><a href="#historia">História do Município</a></li>
+            <li><a href="#mapa">Localização</a></li>
+            <li><a href="#transparencia">Transparência</a></li>
+            <li><a href="#noticias">Notícias</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <h2>Bem-vindo ao Portal do Cidadão do Cuima</h2>
+        <p>Aproximando a governação do cidadão através da tecnologia e serviços públicos eficientes.</p>
+    </section>
+
+    <section id="servicos" class="servicos">
+        <div class="servico-card">
+            <h3>Registo Civil</h3>
+            <p>Emissão de Cédulas, Assentos de Nascimento e Bilhete de Identidade.</p>
+            <a href="#" class="servico-link">Ver procedimentos →</a>
+        </div>
+        <div class="servico-card">
+            <h3>Serviços Fiscais</h3>
+            <p>Pagamento de IPU, taxas municipais e impostos sobre atividades económicas.</p>
+            <a href="#" class="servico-link">Ver taxas e prazos →</a>
+        </div>
+        <div class="servico-card">
+            <h3>Licenciamento</h3>
+            <p>Alvarás comerciais, licenças de construção e ocupação de terreno.</p>
+            <a href="#" class="servico-link">Solicitar licença →</a>
+        </div>
+        <div class="servico-card">
+            <h3>Apoio Social</h3>
+            <p>Programas de combate à pobreza e assistência à família.</p>
+            <a href="#" class="servico-link">Ver programas →</a>
+        </div>
+    </section>
+
+    <section class="novos-servicos" id="mais-servicos">
+        <h2>Mais Serviços Administrativos</h2>
+        <p>Conheça outros serviços disponíveis para os cidadãos do município do Cuima</p>
+        
+        <div class="novos-servicos-grid">
+            <div class="novo-servico-item">
+                <h4>Saúde Pública</h4>
+                <p>Agendamento de consultas, emissão de atestados médicos e serviços de vacinação.</p>
+            </div>
+            <div class="novo-servico-item">
+                <h4>Educação</h4>
+                <p>Matrículas escolares, bolsas de estudo e programas de alfabetização de adultos.</p>
+            </div>
+            <div class="novo-servico-item">
+                <h4>Agricultura e Pecuária</h4>
+                <p>Distribuição de sementes, apoio técnico e programas de desenvolvimento rural.</p>
+            </div>
+            <div class="novo-servico-item">
+                <h4>Obras Públicas</h4>
+                <p>Reclamações sobre estradas, reparações de infraestruturas públicas e saneamento básico.</p>
+            </div>
+            <div class="novo-servico-item">
+                <h4>Juventude e Desporto</h4>
+                <p>Inscrição em atividades desportivas, formação profissional e apoio ao empreendedorismo jovem.</p>
+            </div>
+            <div class="novo-servico-item">
+                <h4>Certidões e Documentação</h4>
+                <p>Emissão de certidões de residência, atestados de pobreza e outros documentos municipais.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="historia" class="historia">
+        <div class="historia-header">
+            <div>
+                <span class="historia-badge">Património Cultural</span>
+                <h2>História do Município do Cuima</h2>
+            </div>
+        </div>
+        
+        <p>O Cuima é um município localizado na província do Huambo, em Angola, com uma rica história cultural e tradicional.</p>
+        
+        <div class="historia-content">
+            <div class="historia-texto">
+                <p><strong>Elevação a Município:</strong> O Cuima foi elevado à categoria de município no dia histórico de 30 de Janeiro de 2025, marcando um novo capítulo no seu desenvolvimento administrativo e social.</p>
+                
+                <p><strong>Comuna de Catata:</strong> O município alberga a importante comuna de Catata, conhecida por ser a sede do Reino de Tchingolo. Este reino tradicional tem raízes profundas na história da região e representa uma parte vital do património cultural do Cuima.</p>
+                
+                <p><strong>Reino de Tchingolo:</strong> O Reino de Tchingolo é uma instituição tradicional com séculos de existência, sendo um pilar da identidade cultural dos povos da região. O atual soberano é o Rei Tchipikita II, que assume o papel de guardião das tradições e costumes ancestrais.</p>
+                
+                <p><strong>Administração Local:</strong> A administradora municipal do Cuima é a Senhora <strong>Maria Luísa Liambango</strong>, que lidera os destinos do município com dedicação e visão de futuro, promovendo o desenvolvimento sustentável e a melhoria das condições de vida da população.</p>
+                
+                <p><strong>Geografia e Economia:</strong> Situado numa região fértil, o Cuima tem uma economia baseada principalmente na agricultura, com destaque para o cultivo de milho, feijão, batata e hortícolas. A pecuária também é uma atividade importante, especialmente a criação de gado bovino e caprino.</p>
+            </div>
+            
+            <div class="historia-factos">
+                <h3>Factos Históricos</h3>
+                <div class="facto">
+                    <strong>Data de elevação a município:</strong><br>
+                    30 de Janeiro de 2025
+                </div>
+                <div class="facto">
+                    <strong>Comuna principal:</strong><br>
+                    Catata (sede do Reino de Tchingolo)
+                </div>
+                <div class="facto">
+                    <strong>Rei tradicional atual:</strong><br>
+                    Soberano Tchipikita II
+                </div>
+                <div class="facto">
+                    <strong>Administradora Municipal:</strong><br>
+                    Maria Luísa Liambango
+                </div>
+                <div class="facto">
+                    <strong>Província:</strong><br>
+                    Huambo
+                </div>
+                <div class="facto">
+                    <strong>Área aproximada:</strong><br>
+                    1.200 km²
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mapa" class="mapa">
+        <h2>Localização do Município do Cuima</h2>
+        <p>Visualize a localização geográfica do município do Cuima, província do Huambo, Angola.</p>
+        
+        <div class="mapa-container" id="map">
+            <!-- O Google Maps será carregado via JavaScript -->
+            <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #f0f0f0;">
+                <div style="text-align: center; padding: 20px;">
+                    <p>Carregando mapa...</p>
+                    <p><small>Coordenadas aproximadas: 12.2° S, 15.4° E</small></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mapa-info">
+            <div>
+                <strong>📍 Localização:</strong> Província do Huambo, Angola
+            </div>
+            <div>
+                <strong>🗺️ Coordenadas:</strong> 12°12'S 15°24'E
+            </div>
+        </div>
+    </section>
+
+    <section id="transparencia" class="transparencia">
+        <span class="status-badge">Portal da Transparência</span>
+        <h2>Execução Orçamental e Projetos (PIIM)</h2>
+        <p>Acompanhe como os recursos do município estão sendo investidos em infraestruturas, saúde e educação.</p>
+        <br>
+        <a href="#" style="color: var(--gov-blue); font-weight: bold; text-decoration: none;">Ver relatórios de contas →</a>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Contactos</h4>
+                <p>📍 Sede da Administração, Cuima, Huambo</p>
+                <p>📞 +244 923 920 329 (Geral)</p>
+                <p>📞 +244 922 222 222 (Urgências)</p>
+                <p>📧 geral@cuima.gov.ao</p>
+                <p>📧 info@cuima.gov.ao</p>
+            </div>
+            <div class="footer-section">
+                <h4>Horário de Atendimento</h4>
+                <p>Segunda a Sexta: 8h00 - 15h00</p>
+                <p>Serviços de Emergência: 24h/24h</p>
+                <p>Balcão Único: 8h00 - 17h00</p>
+            </div>
+            <div class="footer-section">
+                <h4>Links Úteis</h4>
+                <p><a href="#">Governo da Província do Huambo</a></p>
+                <p><a href="#">Portal do Governo de Angola</a></p>
+                <p><a href="#">Serviços Online</a></p>
+                <p><a href="#">Documentos Oficiais</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Redes Sociais</h4>
+                <p><a href="#">Facebook</a></p>
+                <p><a href="#">Instagram</a></p>
+                <p><a href="#">Twitter/X</a></p>
+                <p><a href="#">YouTube</a></p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2026 Administração Municipal do Cuima. Todos os direitos reservados.</p>
+            <p>Este é um portal oficial do Governo de Angola | Desenvolvido para servir o cidadão</p>
+        </div>
+    </footer>
+
+    <script>
+        // Função para alternar a caixa de pesquisa em dispositivos móveis
+        function toggleSearch() {
+            const searchBox = document.getElementById('searchBox');
+            searchBox.classList.toggle('active');
+        }
+        
+        // Função para inicializar o Google Maps
+        function initMap() {
+            // Coordenadas aproximadas do Cuima, Huambo, Angola
+            const cuimaLocation = { lat: -12.2, lng: 15.4 };
+            
+            // Criar o mapa
+            const map = new google.maps.Map(document.getElementById("map"), {
+                zoom: 12,
+                center: cuimaLocation,
+                mapTypeId: 'hybrid', // Mapa híbrido (satélite + informações)
+                mapTypeControl: true,
+                streetViewControl: true,
+                fullscreenControl: true
+            });
+            
+            // Adicionar marcador
+            new google.maps.Marker({
+                position: cuimaLocation,
+                map: map,
+                title: "Município do Cuima, Huambo, Angola",
+                label: "Cuima"
+            });
+            
+            // Adicionar informações adicionais
+            const infoWindow = new google.maps.InfoWindow({
+                content: `<div style="padding: 10px;">
+                    <h3 style="margin: 0 0 5px 0; color: #003366;">Cuima, Huambo</h3>
+                    <p style="margin: 0;">Município desde 30 de Janeiro de 2025</p>
+                    <p style="margin: 5px 0 0 0;"><strong>Comuna:</strong> Catata</p>
+                </div>`
+            });
+            
+            // Abrir infoWindow automaticamente
+            infoWindow.open(map);
+        }
+        
+        // Carregar a API do Google Maps
+
+      
+    </script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<div id="map" style="height: 400px;"></div>
+
+<script>
+    // Coordenadas do ponto recomendado (Barragem do Gove)
+    const lat = -13.45226;
+    const lon = 15.86844;
+
+    const map = L.map('map').setView([lat, lon], 12);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    L.marker([lat, lon])
+        .addTo(map)
+        .bindPopup("Barragem do Gove — Município da Caála / Cuima")
+        .openPopup();
+</script>
+
+
+</body>
+</html>
